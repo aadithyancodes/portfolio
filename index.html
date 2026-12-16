@@ -1,974 +1,135 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aadithyan — portfolio</title>
-    <meta
-      name="description"
-      content="ultra-minimalist terminal-inspired personal developer portfolio for aadithyan."
-    />
-    <meta property="og:title" content="aadithyan — portfolio" />
-    <meta
-      property="og:description"
-      content="ultra-minimalist terminal-inspired personal developer portfolio for aadithyan."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <style>
-      :root {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --border: #21262d;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --accent: #58a6ff;
-        --green: #3fb950;
-        --amber: #d29922;
-        --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      }
-
-      html.theme-crt {
-        --bg: #050a05;
-        --surface: #091309;
-        --border: #173b1c;
-        --text: #00ff41;
-        --muted: #52c96c;
-        --accent: #00ff41;
-        --green: #00ff41;
-        --amber: #7aff8c;
-      }
-
-      html.theme-crt body {
-        text-shadow: 0 0 6px rgba(0, 255, 65, 0.16);
-      }
-
-      html.theme-crt ::selection {
-        background-color: rgba(0, 255, 65, 0.25);
-        color: #050a05;
-      }
-
-      html.theme-crt .cli-box:focus-within {
-        border-color: #26632e;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        color-scheme: dark;
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: var(--font-mono);
-        font-size: 15px;
-        line-height: 1.6;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background-color: var(--bg);
-        color: var(--text);
-        letter-spacing: 0.01em;
-      }
-
-      ::selection {
-        background-color: rgba(88, 166, 255, 0.28);
-        color: var(--text);
-      }
-
-      a {
-        color: var(--accent);
-        text-decoration: none;
-        text-underline-offset: 3px;
-        transition: color 120ms ease, text-decoration-color 120ms ease;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-
-      a:focus-visible,
-      button:focus-visible,
-      input:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: 2px;
-      }
-
-      .container {
-        width: 100%;
-        max-width: 720px;
-        margin: 0 auto;
-        padding: clamp(2.25rem, 6vw, 4.25rem) clamp(1.25rem, 4vw, 2rem) 4rem;
-      }
-
-      header {
-        margin-bottom: 2.75rem;
-      }
-
-      .prompt-line {
-        margin: 0 0 1rem;
-        font-size: 0.9375rem;
-        color: var(--text);
-        word-break: break-word;
-      }
-
-      .prompt-user {
-        color: var(--green);
-      }
-
-      .prompt-sep {
-        color: var(--muted);
-      }
-
-      .prompt-dir {
-        color: var(--accent);
-      }
-
-      .prompt-cmd {
-        color: var(--text);
-      }
-
-      h1 {
-        margin: 0 0 0.4rem;
-        font-size: clamp(1.375rem, 3vw, 1.625rem);
-        font-weight: 600;
-        line-height: 1.3;
-        color: var(--text);
-        text-wrap: balance;
-      }
-
-      .tagline {
-        margin: 0 0 1.75rem;
-        color: var(--muted);
-        max-width: 60ch;
-      }
-
-      .tux-wrap {
-        margin: 0;
-        padding: 1rem 1.25rem;
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        overflow-x: auto;
-      }
-
-      .tux {
-        margin: 0;
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        line-height: 1.28;
-        color: var(--text);
-        white-space: pre;
-        tab-size: 4;
-      }
-
-      main {
-        display: flex;
-        flex-direction: column;
-        gap: 2.5rem;
-      }
-
-      section {
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-      }
-
-      section:first-child {
-        padding-top: 0;
-        border-top: none;
-      }
-
-      h2 {
-        margin: 0 0 1rem;
-        font-size: 0.9375rem;
-        font-weight: 600;
-        color: var(--text);
-      }
-
-      .cmd-sigil {
-        color: var(--green);
-        margin-right: 0.45rem;
-        user-select: none;
-      }
-
-      .about-group {
-        margin: 0 0 1.15rem;
-      }
-
-      .about-group:last-child {
-        margin-bottom: 0;
-      }
-
-      .about-label {
-        margin: 0 0 0.35rem;
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .plain-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .plain-list li {
-        position: relative;
-        padding-left: 1.25rem;
-        color: var(--muted);
-        margin-bottom: 0.25rem;
-      }
-
-      .plain-list li:last-child {
-        margin-bottom: 0;
-      }
-
-      .plain-list li::before {
-        content: "-";
-        position: absolute;
-        left: 0;
-        color: var(--muted);
-      }
-
-      .stack-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem 0;
-        color: var(--text);
-      }
-
-      .stack-list li {
-        white-space: nowrap;
-      }
-
-      .stack-list li:not(:last-child)::after {
-        content: " / ";
-        color: var(--muted);
-        white-space: pre;
-      }
-
-      .project-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-
-      .project-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.15rem 0.6rem;
-        margin-bottom: 0.25rem;
-      }
-
-      .project-name {
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .status {
-        font-size: 0.875rem;
-        white-space: nowrap;
-      }
-
-      .status--progress {
-        color: var(--amber);
-      }
-
-      .status--planned {
-        color: var(--muted);
-      }
-
-      .status--active {
-        color: var(--green);
-      }
-
-      .project-desc {
-        margin: 0;
-        color: var(--muted);
-        max-width: 65ch;
-      }
-
-      .contact-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-
-      .contact-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.25rem 0.75rem;
-      }
-
-      .contact-key {
-        color: var(--muted);
-        min-width: 5.5rem;
-      }
-
-      .contact-val {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.65rem;
-        word-break: break-all;
-      }
-
-      .copy-btn {
-        appearance: none;
-        background: transparent;
-        border: 1px solid var(--border);
-        border-radius: 3px;
-        color: var(--muted);
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        line-height: 1;
-        padding: 0.35rem 0.55rem;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
-      }
-
-      .copy-btn:hover {
-        color: var(--text);
-        border-color: var(--muted);
-        background-color: var(--surface);
-      }
-
-      .copy-btn[data-copied="true"] {
-        color: var(--green);
-        border-color: var(--green);
-      }
-
-      /* Lightweight interactive terminal */
-      .cli-section {
-        margin-top: 2.75rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .cli-box {
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        padding: 0.9rem 1.1rem;
-      }
-
-      .cli-hint {
-        margin: 0 0 0.75rem;
-        font-size: 0.8125rem;
-        color: var(--muted);
-      }
-
-      .cli-hint code {
-        color: var(--text);
-        font-family: var(--font-mono);
-      }
-
-      .cli-log {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .cli-log:empty {
-        display: none;
-        margin-bottom: 0;
-      }
-
-      .cli-entry-cmd {
-        margin: 0;
-        font-size: 0.875rem;
-        color: var(--text);
-        word-break: break-word;
-      }
-
-      .cli-entry-out {
-        margin: 0.2rem 0 0;
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        line-height: 1.55;
-        color: var(--muted);
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-
-      .cli-entry-out--error {
-        color: var(--amber);
-      }
-
-      .cli-form {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 2.25rem;
-      }
-
-      .cli-prompt {
-        font-size: 0.875rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-        user-select: none;
-      }
-
-      .cli-input {
-        flex: 1;
-        min-width: 0;
-        background: transparent;
-        border: none;
-        color: var(--text);
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        line-height: 1.5;
-        padding: 0.25rem 0;
-        caret-color: var(--green);
-      }
-
-      .cli-input:focus {
-        outline: none;
-      }
-
-      .cli-input::placeholder {
-        color: var(--muted);
-        opacity: 0.7;
-      }
-
-      .cli-box:focus-within {
-        border-color: #30363d;
-      }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @media (max-width: 520px) {
-        html {
-          font-size: 14px;
-        }
-
-        .tux-wrap {
-          padding: 0.85rem 0.9rem;
-        }
-
-        .tux {
-          font-size: 0.72rem;
-        }
-
-        .contact-key {
-          min-width: 4.75rem;
-        }
-
-        .copy-btn {
-          min-height: 36px;
-          padding: 0.45rem 0.65rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <header>
-        <p class="prompt-line" aria-label="terminal prompt running whoami">
-          <span class="prompt-user">aadithyan@linux</span><span class="prompt-sep">:</span><span class="prompt-dir">~</span><span class="prompt-sep">$</span> <span class="prompt-cmd">whoami</span>
-        </p>
-        <h1>hey, i'm aadithyan</h1>
-        <p class="tagline">cs student, currently exploring backend systems and applied ml</p>
-
-        <div class="tux-wrap">
-          <pre class="tux" role="img" aria-label="retro terminal monitor ascii art running build.sh with a coffee cup">  .-------------------.
- /  .---------------.  \
-|  |  $ ./build.sh   |  |
-|  |  [OK] compiled  |  |
-|  |  &gt;_             |  |
-|   '---------------'   |
- \_____________________/
-    _|____|_____|____|_
-   [___________________]  [☕]</pre>
-        </div>
-      </header>
-
-      <main>
-        <section id="about" aria-labelledby="heading-about">
-          <h2 id="heading-about"><span class="cmd-sigil" aria-hidden="true">$</span>cat about.txt</h2>
-
-          <div class="about-group">
-            <p class="about-label">i like:</p>
-            <ul class="plain-list">
-              <li>building things that solve real-world problems</li>
-              <li>learning how systems work from scratch</li>
-              <li>startups, space, linux &amp; os internals, indie games, money, cinema</li>
-            </ul>
-          </div>
-
-          <div class="about-group">
-            <p class="about-label">i dislike:</p>
-            <ul class="plain-list">
-              <li>bloated software</li>
-            </ul>
-          </div>
-        </section>
-
-        <section id="stack" aria-labelledby="heading-stack">
-          <h2 id="heading-stack"><span class="cmd-sigil" aria-hidden="true">$</span>ls ./stack</h2>
-          <ul class="stack-list">
-            <li>python</li>
-            <li>fastapi</li>
-            <li>postgresql</li>
-            <li>java</li>
-            <li>sql</li>
-            <li>linux</li>
-            <li>git</li>
-            <li>llm workflows</li>
-          </ul>
-        </section>
-
-        <section id="projects" aria-labelledby="heading-projects">
-          <h2 id="heading-projects"><span class="cmd-sigil" aria-hidden="true">$</span>ls ./projects</h2>
-          <ul class="project-list">
-            <li>
-              <div class="project-head">
-                <span class="project-name">workflow-ai-pipeline</span>
-                <span class="status status--progress">[in progress]</span>
-              </div>
-              <p class="project-desc">
-                backend service automating unstructured text &amp; receipt parsing into structured postgres records using llm workflows.
-              </p>
-            </li>
-
-            <li>
-              <div class="project-head">
-                <span class="project-name">realtime-dispatch-engine</span>
-                <span class="status status--planned">[planned]</span>
-              </div>
-              <p class="project-desc">
-                high-concurrency backend &amp; websocket tracking engine inspired by modern delivery systems.
-              </p>
-            </li>
-
-            <li>
-              <div class="project-head">
-                <span class="project-name">linux-dotfiles &amp; experiments</span>
-                <span class="status status--active">[active]</span>
-              </div>
-              <p class="project-desc">
-                minimal wayland/x11 setups, shell scripts, and low-ram system configs.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section id="contact" aria-labelledby="heading-contact">
-          <h2 id="heading-contact"><span class="cmd-sigil" aria-hidden="true">$</span>cat contact.txt</h2>
-          <ul class="contact-list">
-            <li class="contact-row">
-              <span class="contact-key">email</span>
-              <span class="contact-val">
-                <a href="mailto:aadithyan.unix@gmail.com">aadithyan.unix@gmail.com</a>
-                <button
-                  type="button"
-                  class="copy-btn"
-                  id="copy-email"
-                  data-email="aadithyan.unix@gmail.com"
-                  aria-label="copy email address"
-                >
-                  copy
-                </button>
-              </span>
-            </li>
-            <li class="contact-row">
-              <span class="contact-key">github</span>
-              <span class="contact-val">
-                <a href="https://github.com/aadithyancodes" target="_blank" rel="noopener noreferrer">
-                  github.com/aadithyancodes
-                </a>
-              </span>
-            </li>
-            <li class="contact-row">
-              <span class="contact-key">linkedin</span>
-              <span class="contact-val">
-                <a href="https://www.linkedin.com/in/aadithyans/" target="_blank" rel="noopener noreferrer">
-                  linkedin.com/in/aadithyans
-                </a>
-              </span>
-            </li>
-          </ul>
-          <span class="sr-only" id="copy-status" aria-live="polite"></span>
-        </section>
-      </main>
-
-      <aside class="cli-section" aria-label="interactive terminal">
-        <div class="cli-box" id="cli-box">
-          <p class="cli-hint">
-            interactive shell — try <code>help</code>, <code>whoami</code>, <code>about</code>, <code>stack</code>, <code>projects</code>, <code>contact</code>, or <code>clear</code>
-          </p>
-          <div class="cli-log" id="cli-log" aria-live="polite"></div>
-          <form class="cli-form" id="cli-form" autocomplete="off">
-            <label for="cli-input" class="cli-prompt">
-              <span class="prompt-user">aadithyan@linux</span><span class="prompt-sep">:</span><span class="prompt-dir">~</span><span class="prompt-sep">$</span>
-            </label>
-            <input
-              id="cli-input"
-              class="cli-input"
-              type="text"
-              spellcheck="false"
-              autocapitalize="off"
-              autocomplete="off"
-              placeholder="type a command..."
-              aria-label="terminal command input"
-            />
-          </form>
-        </div>
-      </aside>
-    </div>
-
-    <script>
-      (function () {
-        var copyBtn = document.getElementById('copy-email');
-        var copyStatus = document.getElementById('copy-status');
-        var copyTimer = null;
-
-        function setCopiedFeedback() {
-          copyBtn.textContent = 'copied';
-          copyBtn.setAttribute('data-copied', 'true');
-          copyStatus.textContent = 'email copied to clipboard';
-          clearTimeout(copyTimer);
-          copyTimer = setTimeout(function () {
-            copyBtn.textContent = 'copy';
-            copyBtn.removeAttribute('data-copied');
-            copyStatus.textContent = '';
-          }, 1800);
-        }
-
-        function fallbackCopy(text) {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            setCopiedFeedback();
-          } finally {
-            document.body.removeChild(ta);
-          }
-        }
-
-        if (copyBtn) {
-          copyBtn.addEventListener('click', function () {
-            var email = copyBtn.getAttribute('data-email') || '';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(setCopiedFeedback, function () {
-                fallbackCopy(email);
-              });
-            } else {
-              fallbackCopy(email);
-            }
-          });
-        }
-
-        var cliBox = document.getElementById('cli-box');
-        var cliForm = document.getElementById('cli-form');
-        var cliInput = document.getElementById('cli-input');
-        var cliLog = document.getElementById('cli-log');
-
-        var history = [];
-        var historyIndex = -1;
-
-        var commands = {
-          help: function () {
-            return [
-              'available commands:',
-              '  whoami    - short bio',
-              '  about     - likes & dislikes',
-              '  stack     - current tools & languages',
-              '  projects  - what i am building',
-              '  contact   - email, github, linkedin',
-              '  ls        - list directory (try ls -a)',
-              '  clear     - clear terminal output',
-              '',
-              'hint: try hidden unix commands'
-            ].join('\n');
-          },
-          whoami: function () {
-            return "hey, i'm aadithyan\ncs student, currently exploring backend systems and applied ml";
-          },
-          about: function () {
-            return [
-              'i like:',
-              '  - building things that solve real-world problems',
-              '  - learning how systems work from scratch',
-              '  - startups, space, linux & os internals, indie games, money, cinema',
-              '',
-              'i dislike:',
-              '  - bloated software'
-            ].join('\n');
-          },
-          stack: function () {
-            return 'python / fastapi / postgresql / java / sql / linux / git / llm workflows';
-          },
-          projects: function () {
-            return [
-              'workflow-ai-pipeline [in progress]',
-              '  backend service automating unstructured text & receipt parsing into structured postgres records using llm workflows.',
-              '',
-              'realtime-dispatch-engine [planned]',
-              '  high-concurrency backend & websocket tracking engine inspired by modern delivery systems.',
-              '',
-              'linux-dotfiles & experiments [active]',
-              '  minimal wayland/x11 setups, shell scripts, and low-ram system configs.'
-            ].join('\n');
-          },
-          contact: function () {
-            return [
-              'email:    aadithyan.unix@gmail.com',
-              'github:   https://github.com/aadithyancodes',
-              'linkedin: https://www.linkedin.com/in/aadithyans/'
-            ].join('\n');
-          },
-          ls: function () {
-            return 'about.txt  contact.txt  projects/  stack/';
-          },
-          'ls -a': function () {
-            return '.  ..  .coffee_intake  .secret_startup_ideas  .unfinished_game_engine  about.txt  contact.txt  projects/  stack/';
-          },
-          'cat .secret_startup_ideas': function () {
-            return [
-              '- step 1: find a boring, painful real-world workflow.',
-              '- step 2: automate it with clean backend + ai.',
-              '- step 3: get 3 paying users before touching fancy architecture.'
-            ].join('\n');
-          },
-          'cat .coffee_intake': function () {
-            return 'warning: caffeine buffer at 94% — garbage collection postponed until deployment.';
-          },
-          'cat .unfinished_game_engine': function () {
-            return 'todo: finish the ecs renderer before rewriting the math library from scratch for the 4th time.';
-          },
-          'rm -rf /': function () {
-            return 'nice try. permission denied — this portfolio runs on read-only vibes.';
-          },
-          vim: function () {
-            return "opening neovim... just kidding, you'd never find :wq to leave this site.";
-          },
-          apollo: function () {
-            return [
-              '        /\\',
-              '       /  \\',
-              '      |    |',
-              '      | /\\ |',
-              '     /| || |\\',
-              '    /_|_||_|_\\',
-              '       /  \\',
-              '',
-              'altitude: 408 km | velocity: 7.66 km/s | status: nominal'
-            ].join('\n');
-          },
-          matrix: function () {
-            var isCrt = document.documentElement.classList.toggle('theme-crt');
-            return isCrt
-              ? 'wake up, neo... follow the white rabbit.'
-              : 'disconnected from the matrix. default dark theme restored.';
-          },
-          cinema: function () {
-            var isCrt = document.documentElement.classList.toggle('theme-crt');
-            return isCrt
-              ? 'do not go gentle into that good night.'
-              : 'credits rolled. default dark theme restored.';
-          },
-          pwd: function () {
-            return '/home/aadithyan';
-          },
-          uname: function () {
-            return 'Linux aadithyan x86_64 GNU/Linux';
-          }
-        };
-
-        var aliases = {
-          'cat about.txt': 'about',
-          'ls ./stack': 'stack',
-          'ls stack': 'stack',
-          'ls ./projects': 'projects',
-          'ls projects': 'projects',
-          'cat contact.txt': 'contact',
-          links: 'contact',
-          'ls -la': 'ls -a',
-          'ls -al': 'ls -a',
-          'sudo rm -rf /': 'rm -rf /',
-          'rm -rf /*': 'rm -rf /',
-          'sudo rm -rf /*': 'rm -rf /',
-          nvim: 'vim',
-          orbit: 'apollo',
-          'uname -a': 'uname'
-        };
-
-        var tabNames = [
-          'help',
-          'whoami',
-          'about',
-          'stack',
-          'projects',
-          'contact',
-          'ls',
-          'ls -a',
-          'cat .secret_startup_ideas',
-          'cat .coffee_intake',
-          'cat .unfinished_game_engine',
-          'apollo',
-          'orbit',
-          'matrix',
-          'cinema',
-          'clear'
-        ];
-
-        function appendEntry(rawCmd, output, isError) {
-          var entry = document.createElement('div');
-
-          var cmdLine = document.createElement('p');
-          cmdLine.className = 'cli-entry-cmd';
-
-          var userSpan = document.createElement('span');
-          userSpan.className = 'prompt-user';
-          userSpan.textContent = 'aadithyan@linux';
-
-          var sep1 = document.createElement('span');
-          sep1.className = 'prompt-sep';
-          sep1.textContent = ':';
-
-          var dirSpan = document.createElement('span');
-          dirSpan.className = 'prompt-dir';
-          dirSpan.textContent = '~';
-
-          var sep2 = document.createElement('span');
-          sep2.className = 'prompt-sep';
-          sep2.textContent = '$ ';
-
-          var txt = document.createTextNode(rawCmd);
-
-          cmdLine.appendChild(userSpan);
-          cmdLine.appendChild(sep1);
-          cmdLine.appendChild(dirSpan);
-          cmdLine.appendChild(sep2);
-          cmdLine.appendChild(txt);
-          entry.appendChild(cmdLine);
-
-          if (output) {
-            var outEl = document.createElement('pre');
-            outEl.className = isError ? 'cli-entry-out cli-entry-out--error' : 'cli-entry-out';
-            outEl.textContent = output;
-            entry.appendChild(outEl);
-          }
-
-          cliLog.appendChild(entry);
-        }
-
-        if (cliBox && cliInput) {
-          cliBox.addEventListener('click', function (e) {
-            if (window.getSelection && window.getSelection().toString()) return;
-            if (e.target !== cliInput) {
-              cliInput.focus();
-            }
-          });
-        }
-
-        if (cliForm && cliInput) {
-          cliForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var raw = cliInput.value.trim();
-            cliInput.value = '';
-            if (!raw) return;
-
-            history.push(raw);
-            historyIndex = history.length;
-
-            var normalized = raw.toLowerCase().replace(/\s+/g, ' ');
-            if (normalized === 'clear') {
-              cliLog.textContent = '';
-              return;
-            }
-
-            var key = aliases[normalized] || normalized;
-            if (!Object.prototype.hasOwnProperty.call(commands, key)) {
-              if (normalized.indexOf('vim ') === 0 || normalized.indexOf('nvim ') === 0) {
-                key = 'vim';
-              }
-            }
-
-            if (Object.prototype.hasOwnProperty.call(commands, key)) {
-              appendEntry(raw, commands[key](), false);
-            } else {
-              appendEntry(
-                raw,
-                'bash: ' + raw.split(' ')[0] + ": command not found. type 'help' for available commands.",
-                true
-              );
-            }
-
-            cliInput.scrollIntoView({ block: 'nearest' });
-          });
-
-          cliInput.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowUp') {
-              if (history.length === 0) return;
-              e.preventDefault();
-              historyIndex = Math.max(0, historyIndex - 1);
-              cliInput.value = history[historyIndex];
-            } else if (e.key === 'ArrowDown') {
-              if (history.length === 0) return;
-              e.preventDefault();
-              if (historyIndex < history.length - 1) {
-                historyIndex += 1;
-                cliInput.value = history[historyIndex];
-              } else {
-                historyIndex = history.length;
-                cliInput.value = '';
-              }
-            } else if (e.key === 'Tab') {
-              var current = cliInput.value.trim().toLowerCase();
-              if (!current) return;
-              var match = tabNames.find(function (name) {
-                return name.indexOf(current) === 0;
-              });
-              if (match) {
-                e.preventDefault();
-                cliInput.value = match;
-              }
-            }
-          });
-        }
-      })();
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadithyan S</title>
+  <meta name="description" content="CS undergrad building backend systems and applied ML tools." />
+  <style>
+    :root {
+      --bg: #fdfdfc;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --link: #0b57d0;
+      --border: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px 20px 96px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: normal;
+      margin: 0 0 24px;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin: 36px 0 12px;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.75;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aadithyan S</h1>
+
+    <p>
+      I'm a computer science undergrad based in Kerala, India. I spend most of my time
+      building backend services, working with data and machine learning pipelines, and
+      running lightweight Linux setups.
+    </p>
+
+    <p>
+      Right now, I'm building <a href="https://github.com/aadithyancodes">MERIDIAN</a> for my
+      final-year project—an explainable road accident severity prediction and automated
+      patrol alert system.
+    </p>
+
+    <h2>Projects</h2>
+    <ul>
+      <li>
+        <strong>MERIDIAN</strong> <span class="meta">(in progress)</span> — Combines
+        Haversine DBSCAN spatial clustering, live weather (Open-Meteo) and road metadata
+        (OpenStreetMap Overpass) APIs, XGBoost + SHAP risk scoring, and automated Telegram/SMTP
+        patrol alerts. Built with Python, Flask, and SQLite.
+      </li>
+      <li>
+        <strong><a href="https://github.com/aadithyancodes/Foxibot">Foxibot</a></strong> —
+        A modular Python chatbot and task automation utility built during my Python
+        programming internship.
+      </li>
+    </ul>
+
+    <h2>Tools & Stack</h2>
+    <p>
+      Python, Flask, SQL, SQLite, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, REST APIs,
+      Git, and Linux.
+    </p>
+
+    <h2>Elsewhere</h2>
+    <ul>
+      <li><a href="https://github.com/aadithyancodes">GitHub</a> — code and active commits</li>
+      <li><a href="https://www.linkedin.com/in/aadithyans/">LinkedIn</a> — background and experience</li>
+      <li><a href="https://x.com/aadithyancodes">X (Twitter)</a> — short build logs</li>
+      <li><a href="mailto:aadithyan.unix@gmail.com">aadithyan.unix@gmail.com</a> — open to remote backend & applied ML roles</li>
+    </ul>
+
+    <hr />
+    <p class="meta">Last updated: December 2026</p>
+  </main>
+</body>
 </html>
-
